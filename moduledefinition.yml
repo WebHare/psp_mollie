@@ -1,0 +1,3 @@
+paymentProviders:
+  mollie:
+    driver: js/mollie.ts#MollieDriver
