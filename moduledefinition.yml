@@ -1,3 +1,4 @@
 paymentProviders:
   mollie:
     driver: js/mollie.ts#MollieDriver
+    configExtensions: tollium/config.xml#MollieConfigExtension

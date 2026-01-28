@@ -1,0 +1,11 @@
+<?wh
+LOADLIB "mod::wrd/lib/screenbase.whlib";
+
+PUBLIC STATIC OBJECTTYPE MollieConfigExtension EXTEND PSPSettingsExtensionBase <
+  UPDATE PUBLIC RECORD FUNCTION GetPaymentProviderValue() {
+    RETURN ^methodsettings->value;
+  }
+  UPDATE PUBLIC MACRO SetPaymentProviderValue(RECORD settings) {
+    ^methodsettings->value := settings;
+  }
+>;
