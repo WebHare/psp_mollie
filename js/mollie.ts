@@ -38,13 +38,17 @@ const requirementsByMethod: { [key in PaymentMethod]?: PSPRequirement[]; } = {
 
 export class MollieDriver implements PSPDriver<MollieDriverPayMeta> {
   private readonly mollieClient: MollieClient;
+  private readonly config: MollieDriverConfig;
 
-  constructor(private readonly config: MollieDriverConfig) {
+  constructor(config: MollieDriverConfig) {
+    this.config = config;
     this.mollieClient = createMollieClient({ apiKey: config.apiKey });
   }
 
   async connect() {
-    const methods: PSPMethod[] = (await this.mollieClient.methods.list({})).map(
+    const mollieMethods = await this.mollieClient.methods.list({});
+    logDebug("psp_mollie:methods", { mollieMethods });
+    const methods: PSPMethod[] = mollieMethods.map(
       _ => ({
         rowkey: _.id,
         title: _.description,
@@ -128,21 +132,21 @@ export class MollieDriver implements PSPDriver<MollieDriverPayMeta> {
         status: payment.status,
         statusReason: payment.statusReason
       };
-      logDebug("slaapkamerweb:mollie.payment", { createCall, meta });
+      logDebug("psp_mollie:payment", { createCall, meta });
 
       return {
         navigateTo: { type: "redirect", url: payment._links.checkout?.href || '' },
         paymentMetadata: meta
       };
     } catch (e) {
-      logDebug("slaapkamerweb:mollie.failure", { createCall, e });
+      logDebug("psp_mollie:failure", { createCall, e });
       throw e;
     }
   }
 
   async checkStatus(paymeta: MollieDriverPayMeta): Promise<PSPCheckResult> {
     const status = await this.mollieClient.payments.get(paymeta.paymentId);
-    logDebug("slaapkamerweb:mollie.checkstatus", { paymeta, status });
+    logDebug("psp_mollie:checkstatus", { paymeta, status });
 
     if (status.status === "paid")
       return { setStatus: "approved" };
