@@ -150,7 +150,7 @@ export class MollieDriver implements PSPDriver<MollieDriverPayMeta> {
 
     if (status.status === "paid")
       return { setStatus: "approved" };
-    if (status.status === "expired" || status.status === "failed")
+    if (status.status === "expired" || status.status === "failed" || status.status === "canceled")
       return { setStatus: "failed" };
 
     return {};
