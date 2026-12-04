@@ -1,0 +1,16 @@
+name: Module CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: WebHare/webhare_dev/.github/workflows/shared-ci.yml@main
+    with:
+      # WebHare branches to test against. Defaults to ["main", "beta", "stable"] when omitted
+      webhare: '["main", "beta"]'
